@@ -69,18 +69,6 @@ The Chrome extension always prefers the integrated Zotero `.xpi` plugin first (`
 
 ---
 
-## Development, Diagnostics & Tests
-
-- **Plugin health check**: `http://127.0.0.1:23119/notebooklm-deeplink/health`
-- **Last jump/highlight telemetry**: `http://127.0.0.1:23119/notebooklm-deeplink/debug`
-- **Run unit tests** (macOS JavaScriptCore + Python HTTP/SQLite suite):
-
-```bash
-python3 tests/test_bridge.py -v
-```
-
----
-
 ## License
 
 This project is licensed under a **[Non-Commercial Personal Use License](LICENSE)** (Source-Available):

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NotebookLM Zotero Deep Link</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="icons/icon-48.png" alt="Z" class="brand-icon" />
+      <div>
+        <h1>Zotero Deep Link</h1>
+        <p id="status-line" class="status-line">Checking Zotero connection...</p>
+      </div>
+    </div>
+    <button id="rescan-btn" class="btn btn-secondary" type="button" title="Rescan current NotebookLM page">↻ Rescan</button>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="notebook" type="button">Current Page</button>
+    <button class="tab" data-tab="mappings" type="button">Mappings DB</button>
+    <button class="tab" data-tab="settings" type="button">Settings</button>
+  </nav>
+
+  <main>
+    <section id="tab-notebook" class="panel active">
+      <div id="notebook-empty" class="empty hidden">
+        Open a notebook on <code>notebooklm.google.com</code> or <code>notebook.google.com</code> to view and bind citations.
+      </div>
+      <div id="notebook-sources" class="card-list"></div>
+
+      <div id="bind-drawer" class="drawer hidden">
+        <div class="drawer-head">
+          <strong id="bind-source-label">Bind Source</strong>
+          <button id="bind-close" class="icon-btn" type="button">×</button>
+        </div>
+        <input id="bind-search" class="input" type="text" placeholder="Search Zotero title, author, filename, key..." />
+        <div id="bind-results" class="mini-list"></div>
+      </div>
+    </section>
+
+    <section id="tab-mappings" class="panel">
+      <div class="toolbar">
+        <input id="db-search" class="input" type="text" placeholder="Search mappings or Zotero library..." />
+        <button id="export-btn" class="btn btn-secondary" type="button">Export</button>
+        <label class="btn btn-secondary file-btn">
+          Import
+          <input id="import-input" type="file" accept=".json,application/json" hidden />
+        </label>
+      </div>
+      <div class="section-label">Saved Source Mappings</div>
+      <div id="mappings-list" class="card-list"></div>
+      <div class="section-label">Zotero Library Quick Search</div>
+      <div id="library-list" class="card-list"></div>
+    </section>
+
+    <section id="tab-settings" class="panel">
+      <div class="field">
+        <label for="opt-label-mode">Inline Link Label</label>
+        <select id="opt-label-mode" class="input">
+          <option value="full">Open in Zotero (Default)</option>
+          <option value="compact">Zotero (Compact)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="opt-open-mode">Link Open Behavior</label>
+        <select id="opt-open-mode" class="input">
+          <option value="uri">Direct zotero:// URI Link (uses Plugin if highlight enabled)</option>
+          <option value="bridge">Via Zotero Plugin / Bridge (no browser prompt)</option>
+        </select>
+      </div>
+      <div class="field checkbox-field">
+        <input id="opt-highlight-citation" type="checkbox" />
+        <label for="opt-highlight-citation">Temporary yellow highlight on cited passage in Zotero</label>
+      </div>
+      <div class="field">
+        <label for="opt-autoclear-sec">Auto-clear highlight after (seconds, 0 = manual Esc)</label>
+        <input id="opt-autoclear-sec" class="input" type="number" min="0" max="120" step="1" />
+      </div>
+      <div class="field checkbox-field">
+        <input id="opt-auto-expand" type="checkbox" />
+        <label for="opt-auto-expand">Auto-expand collapsed citations (<code>...</code>)</label>
+      </div>
+      <div class="field">
+        <label for="opt-zotero-url">Zotero Local URL (Plugin & API)</label>
+        <input id="opt-zotero-url" class="input" type="text" />
+      </div>
+      <div class="field">
+        <label for="opt-bridge-url">Optional Standalone Bridge URL</label>
+        <input id="opt-bridge-url" class="input" type="text" />
+      </div>
+      <button id="save-settings-btn" class="btn btn-primary" type="button">Save Settings</button>
+      <div id="settings-msg" class="hint"></div>
+    </section>
+  </main>
+
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

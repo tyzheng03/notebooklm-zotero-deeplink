@@ -1,0 +1,199 @@
+/* Inline Open in Zotero pill injected beside NotebookLM citations */
+a.nlm-zotero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 4px;
+  margin-right: 4px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.45;
+  vertical-align: baseline;
+  text-decoration: none !important;
+  cursor: pointer;
+  user-select: none;
+  border: 1px solid rgba(204, 41, 54, 0.28);
+  background: rgba(204, 41, 54, 0.08);
+  color: #b31e2a !important;
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+a.nlm-zotero-link:hover {
+  background: rgba(204, 41, 54, 0.16);
+  border-color: rgba(204, 41, 54, 0.55);
+}
+
+a.nlm-zotero-link[data-status="unmapped"] {
+  border-color: rgba(100, 116, 139, 0.35);
+  background: rgba(100, 116, 139, 0.10);
+  color: #475569 !important;
+}
+
+a.nlm-zotero-link[data-status="unmapped"]:hover {
+  background: rgba(100, 116, 139, 0.18);
+}
+
+a.nlm-zotero-link[data-has-page="1"] {
+  border-color: rgba(21, 128, 61, 0.38);
+  background: rgba(21, 128, 61, 0.10);
+  color: #166534 !important;
+}
+
+a.nlm-zotero-link[data-has-page="1"]:hover {
+  background: rgba(21, 128, 61, 0.18);
+}
+
+a.nlm-zotero-link .nlm-zotero-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.75;
+  flex-shrink: 0;
+}
+
+@media (prefers-color-scheme: dark) {
+  a.nlm-zotero-link {
+    border-color: rgba(248, 113, 113, 0.35);
+    background: rgba(248, 113, 113, 0.14);
+    color: #fca5a5 !important;
+  }
+
+  a.nlm-zotero-link[data-status="unmapped"] {
+    border-color: rgba(148, 163, 184, 0.35);
+    background: rgba(148, 163, 184, 0.14);
+    color: #cbd5e1 !important;
+  }
+
+  a.nlm-zotero-link[data-has-page="1"] {
+    border-color: rgba(74, 222, 128, 0.35);
+    background: rgba(74, 222, 128, 0.14);
+    color: #86efac !important;
+  }
+}
+
+/* Inline Source Binder Popover */
+.nlm-zotero-popover {
+  position: fixed;
+  z-index: 2147483647;
+  width: 360px;
+  max-width: calc(100vw - 24px);
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18);
+  padding: 12px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.nlm-zotero-popover-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.nlm-zotero-popover-title {
+  font-weight: 600;
+  font-size: 13px;
+  color: #0f172a;
+  word-break: break-word;
+}
+
+.nlm-zotero-popover-close {
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.nlm-zotero-popover-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 12.5px;
+  outline: none;
+  margin-bottom: 8px;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.nlm-zotero-popover-search:focus {
+  border-color: #cc2936;
+  background: #ffffff;
+}
+
+.nlm-zotero-popover-list {
+  max-height: 230px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nlm-zotero-popover-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 8px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.nlm-zotero-popover-item-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.nlm-zotero-popover-item-title {
+  font-weight: 600;
+  color: #0f172a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nlm-zotero-popover-item-sub {
+  font-size: 11px;
+  color: #64748b;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nlm-zotero-popover-bind {
+  flex-shrink: 0;
+  border: none;
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: #cc2936;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.nlm-zotero-popover-bind:hover {
+  background: #b01e2a;
+}
+
+.nlm-zotero-popover-empty {
+  padding: 12px 6px;
+  text-align: center;
+  color: #64748b;
+  font-size: 12px;
+}

@@ -1,0 +1,19 @@
+{
+  "manifest_version": 2,
+  "name": "NotebookLM Zotero Deep Link & Highlighter",
+  "version": "2.0.8",
+  "description": "All-in-one Zotero companion plugin for NotebookLM: exposes library search, persistent source mappings, PDF page matching, and temporary yellow Find highlighting.",
+  "author": "NotebookLM Zotero Deep Link",
+  "icons": {
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "applications": {
+    "zotero": {
+      "id": "notebooklm-highlighter@zotero-deeplink.local",
+      "update_url": "https://127.0.0.1/notebooklm-zotero-highlighter/updates.json",
+      "strict_min_version": "7.0",
+      "strict_max_version": "11.*"
+    }
+  }
+}

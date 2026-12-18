@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "NotebookLM Zotero Deep Link",
+  "version": "1.0.0",
+  "description": "Preserve NotebookLM citations and add an Open in Zotero deep link next to each citation (jumping directly to PDF page).",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://notebooklm.google.com/*",
+    "https://notebook.google.com/*",
+    "http://127.0.0.1:23120/*",
+    "http://localhost:23120/*",
+    "http://127.0.0.1:23119/*",
+    "http://localhost:23119/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://notebooklm.google.com/*",
+        "https://notebook.google.com/*"
+      ],
+      "js": [
+        "shared.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "NotebookLM Zotero Deep Link",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

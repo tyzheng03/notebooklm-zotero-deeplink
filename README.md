@@ -43,6 +43,23 @@ Keep NotebookLM's native inline citations (e.g. `[1]`) intact and add an inline 
 
 ---
 
+## Batch-Import Your Zotero Library (via NZBridge)
+
+To quickly import entire Zotero collections or tagged papers into NotebookLM before using **NotebookLM Zotero Deep Link**, we recommend pairing it with the open-source **[NZBridge](https://github.com/Rafael-Silva-Oliveira/NZBridge)** extension:
+
+1. **Install NZBridge** (Zotero plugin + browser extension):
+   - Download and install `nz-bridge.xpi` in Zotero (**Tools -> Plugins -> Install Plugin From File...**) from [NZBridge Releases](https://github.com/Rafael-Silva-Oliveira/NZBridge/releases).
+   - Install the NZBridge browser extension from the [Edge Add-ons Store](https://microsoftedge.microsoft.com/addons/detail/nzbridge-%E2%80%94-notebooklm-zot/hkmphghembjnkakgpffjkgfgkgccench) or load `browser-extension/` unpacked in Chrome (`chrome://extensions/`).
+   - *(Note: NZBridge requires NotebookLM's UI language to be set to **English**, and on Chrome/Edge 142+ requires allowing **Local network access** under extension **Details -> Site settings**.)*
+2. **Push a Zotero collection or tag to NotebookLM**:
+   - With Zotero running, open a notebook on [NotebookLM](https://notebooklm.google.com/) and click the **NZBridge** toolbar icon.
+   - In the **To NotebookLM** tab, choose your Zotero **library** and **collection** (or switch **Search by** to **Tags**, e.g. `/unread`).
+   - Review the checked PDFs/attachments (keep NotebookLM's **50-source per-notebook limit** in mind) and click **Sync to NotebookLM**.
+3. **Automatic Deep Linking**:
+   - Because NZBridge uploads your Zotero PDFs directly by their local filenames, **NotebookLM Zotero Deep Link** automatically recognizes and maps those sources back to your Zotero library—ready for instant **`Open in Zotero`** paragraph jumps and yellow highlights.
+
+---
+
 ## Repository Structure
 
 ```text
@@ -66,6 +83,18 @@ If you want to browse or edit source mappings while Zotero is closed, you can op
 ```
 
 The Chrome extension always prefers the integrated Zotero `.xpi` plugin first (`127.0.0.1:23119/notebooklm-deeplink/*`) and only falls back to the standalone bridge or Zotero Local API when the plugin is offline.
+
+---
+
+## Development, Diagnostics & Tests
+
+- **Plugin health check**: `http://127.0.0.1:23119/notebooklm-deeplink/health`
+- **Last jump/highlight telemetry**: `http://127.0.0.1:23119/notebooklm-deeplink/debug`
+- **Run unit tests** (macOS JavaScriptCore + Python HTTP/SQLite suite):
+
+```bash
+python3 tests/test_bridge.py -v
+```
 
 ---
 
